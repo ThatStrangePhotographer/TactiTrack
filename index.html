@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Radar</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="account.css">
+  <link rel="stylesheet" href="style.css">
+
+    #map {
+      width: 100vw;
+      height: 100vh;
+      background: #000;
+    }
+
+    #account-icon {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      z-index: 9999;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Account Icon -->
+  <div id="account-icon">
+    <img src="icons/person.svg" alt="Account">
+  </div>
+
+  <div id="account-dropdown" class="hidden">
+  <button id="upgrade-btn">Upgrade Plan</button>
+  <button id="logout-btn">Log Out</button>
+  </div>
+
+  <!-- Account Panel -->
+  <div id="account-panel" class="hidden">
+    <h3>Account</h3>
+
+    <div id="auth-status">Not logged in</div>
+
+    <div id="auth-forms">
+      <h4>Sign Up</h4>
+      <input id="signup-email" type="email" placeholder="Email">
+      <input id="signup-password" type="password" placeholder="Password">
+      <button id="signup-btn">Sign Up</button>
+
+      <h4>Login</h4>
+      <input id="login-email" type="email" placeholder="hello@tactitrack.co.uk">
+      <input id="login-password" type="password" placeholder="H3ll0W0rld!">
+      <button id="login-btn">Login</button>
+
+      <button id="google-btn">Sign in with Google</button>
+    </div>
+
+    <button id="logout-btn" class="hidden">Logout</button>
+  </div>
+
+  <!-- Map -->
+  <div id="map"></div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script type="module" src="./main.js"></script>
+  <script type="module" src="./js/accountPanel.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,124 @@
+#account-dropdown {
+  position: fixed;
+  top: 60px;
+  right: 20px;
+
+  background: rgba(0, 0, 0, 0.92);
+  border: 2px solid #00ff88;
+  border-radius: 8px;
+
+  padding: 10px;
+  width: 160px;
+
+  box-shadow: 0 0 20px #00ff88;
+  font-family: monospace;
+  color: #00ff88;
+  z-index: 99999;
+}
+
+#account-dropdown button {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 8px;
+
+  background: #00ff88;
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#account-dropdown button:hover {
+  background: #00ffaa;
+}
+
+#account-dropdown.hidden {
+  display: none !important;
+}
+#account-icon {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  z-index: 9999;
+}
+
+#account-icon img {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 6px #00ff88);
+}
+
+
+/* Popup Panel */
+#account-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.92);
+  border: 2px solid #00ff88;
+  border-radius: 10px;
+
+  color: #00ff88;
+  font-family: monospace;
+
+  box-shadow: 0 0 25px #00ff88;
+  z-index: 99999;
+
+  display: none; /* hidden by default */
+}
+
+#account-panel.hidden {
+  display: none !important;
+}
+
+/* Visible state */
+#account-panel:not(.hidden) {
+  display: block !important;
+}
+
+/* Inputs */
+#account-panel input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+
+  background: #000;
+  border: 1px solid #00ff88;
+  border-radius: 4px;
+
+  color: #00ff88;
+  font-family: monospace;
+}
+
+
+/* Buttons */
+#account-panel button {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+
+  background: #00ff88;
+  color: #000;
+  font-weight: bold;
+
+  border: none;
+  border-radius: 4px;
+
+  cursor: pointer;
+  box-shadow: 0 0 10px #00ff88;
+}
+
+#account-panel button:hover {
+  background: #00ffaa;
+  box-shadow: 0 0 15px #00ffaa;
+}
+
