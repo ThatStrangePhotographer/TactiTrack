@@ -70,6 +70,5 @@ app.get("/opensky", async (req, res) => {
 app.listen(3000, () => {
   console.log("Proxy running on http://localhost:3000");
   console.log("🌍 Scope: Global (filtered to UK + Ireland)");
-  console.log("Filtered count:", filtered.states.length);
 
 });

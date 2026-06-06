@@ -1,0 +1,21 @@
+<svg
+  width="32"
+  height="32"
+  viewBox="0 0 32 32"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <!-- Head -->
+  <circle cx="16" cy="10" r="4" fill="#00FF66" />
+
+  <!-- Body / shoulders -->
+  <path
+    d="M8 24
+       C8 19.5817 11.5817 16 16 16
+       C20.4183 16 24 19.5817 24 24
+       V26
+       H8
+       V24Z"
+    fill="#00FF66"
+  />
+</svg>

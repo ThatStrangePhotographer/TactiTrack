@@ -1,0 +1,8 @@
+export function initAccountPanel() {
+  const icon = document.getElementById("account-icon");
+  const panel = document.getElementById("account-panel");
+
+  icon.onclick = () => {
+    panel.classList.toggle("hidden");
+  };
+}
