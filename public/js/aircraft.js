@@ -10,8 +10,8 @@ export const icons = {
 
 // CLASSIFIER
 export function classifyAircraft(ac) {
-  const icao = ac[0].toUpperCase();
-  const callsign = (ac[1] || "").trim().toUpperCase();
+  const icao = ac[0]?.toUpperCase() || "";
+  const callsign = ac[1]?.trim().toUpperCase() || "";
 
   if (icao.startsWith("AE") || icao.startsWith("43C") || icao.startsWith("39") ||
       icao.startsWith("3F") || icao.startsWith("4A")) return "military";
@@ -31,16 +31,14 @@ let aircraftMarkers = {};
 
 export async function fetchAircraft() {
   try {
-    const res = await fetch("http://localhost:3000/opensky");
+    const res = await fetch("http://localhost:3000/adsb");
 
-    // If server is down or unreachable
     if (!res.ok) {
-      console.warn("OpenSky server offline:", res.status);
-      return; // <-- prevents crash
+      console.warn("proxy offline:", res.status);
+      return;
     }
 
     const data = await res.json();
-
     if (!data || !data.states) return;
 
     // Clear old markers
@@ -52,11 +50,11 @@ export async function fetchAircraft() {
     // Draw new markers
     data.states.forEach(ac => {
       const icao = ac[0];
-      const callsign = ac[1] ? ac[1].trim() : "N/A";
-      const lat = ac[6];
+      const callsign = ac[1] || "N/A";
       const lon = ac[5];
+      const lat = ac[6];
+      const speed = ac[9];
       const altitude = ac[13];
-      const velocity = ac[9];
 
       if (!lat || !lon) return;
 
@@ -69,19 +67,17 @@ export async function fetchAircraft() {
       marker.bindTooltip(`
         <b>${callsign}</b><br>
         ICAO: ${icao}<br>
-        Alt: ${altitude ? altitude.toFixed(0) : "?"} m<br>
-        Spd: ${velocity ? velocity.toFixed(0) : "?"} m/s
+        Alt: ${altitude ?? "?"} m<br>
+        Spd: ${speed ?? "?"} m/s
       `);
 
       aircraftMarkers[icao] = marker;
     });
 
   } catch (err) {
-    console.warn("OpenSky fetch error:", err);
-    return; // <-- prevents JS from stopping
+    console.warn("fetch error:", err);
   }
 }
 
-
-setInterval(fetchAircraft, 10000);
+setInterval(fetchAircraft, 5000);
 fetchAircraft();
